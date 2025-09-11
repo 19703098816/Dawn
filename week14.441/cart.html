@@ -47,13 +47,13 @@
     <script src="app.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // 显示用户名
+        
         var currentUser = JSON.parse(sessionStorage.getItem('currentUser')) || JSON.parse(localStorage.getItem('currentUser'));
         var userInfo = document.getElementById('user-info');
         if(currentUser && userInfo) {
             userInfo.textContent = 'Logged in as: ' + (currentUser.name || currentUser.username);
         }
-        // 认证检查
+        
         if(!currentUser) {
             window.location.href = 'login.html';
         }

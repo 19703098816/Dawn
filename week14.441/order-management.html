@@ -101,7 +101,7 @@
 
     <script src="app.js"></script>
     <script>
-    // 动态统计和空订单图片逻辑
+    
     document.addEventListener('DOMContentLoaded', function() {
         setTimeout(function() {
             var ordersContainer = document.getElementById('orders-container');
@@ -113,7 +113,7 @@
             var orders = JSON.parse(localStorage.getItem('orders')) || [];
             var currentUser = JSON.parse(sessionStorage.getItem('currentUser')) || JSON.parse(localStorage.getItem('currentUser'));
             var userOrders = orders.filter(o => o.username === (currentUser && currentUser.username));
-            // 统计
+            
             orderTotal.textContent = userOrders.length;
             orderAmount.textContent = '$' + userOrders.reduce((sum, o) => sum + (o.total || 0), 0).toFixed(2);
             if(userOrders.length > 0) {
@@ -122,11 +122,11 @@
             } else {
                 orderLast.textContent = '-';
             }
-            // 空订单图片
+            
             if (ordersContainer && emptyOrders && userOrders.length === 0) {
                 emptyOrders.style.display = 'block';
             }
-            // 渲染订单卡片
+            
             if(userOrders.length > 0) {
                 var kitImgs = ['course1.jpg','course2.jpg','course3.jpg','course4.jpg','course5.jpg','course6.jpg','course7.jpg'];
                 ordersContainer.innerHTML = userOrders.map(function(order, idx) {
@@ -144,7 +144,7 @@
                         </div>
                     </div>`;
                 }).join('');
-                // 绑定下载按钮
+                
                 document.querySelectorAll('.download-order').forEach(function(btn){
                     btn.addEventListener('click', function(){
                         if(window.DawnDownloadOrder756) window.DawnDownloadOrder756(this.dataset.orderId);
@@ -154,17 +154,17 @@
         }, 500);
     });
 
-    // 显示用户名
+    
     var currentUser = JSON.parse(sessionStorage.getItem('currentUser')) || JSON.parse(localStorage.getItem('currentUser'));
     var userInfo = document.getElementById('user-info');
     if(currentUser && userInfo) {
         userInfo.textContent = 'Logged in as: ' + (currentUser.name || currentUser.username);
     }
-    // 认证检查
+    
     if(!currentUser) {
         window.location.href = 'login.html';
     }
-    // 清空购物车和订单历史
+    
     var clearBtn = document.getElementById('clear-orders');
     if(clearBtn) {
         clearBtn.onclick = function() {
@@ -173,7 +173,7 @@
             location.reload();
         };
     }
-    // 退出登录
+    
     var logoutBtn = document.getElementById('logout-btn');
     if(logoutBtn) {
         logoutBtn.onclick = function() {
